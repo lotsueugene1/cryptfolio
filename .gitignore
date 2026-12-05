@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# SQLite runtime files
+server/*.db
+server/*.db-wal
+server/*.db-shm
+server/*.db-journal
+
+# Environment variables
+.env*
