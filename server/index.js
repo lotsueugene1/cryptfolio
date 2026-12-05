@@ -3,6 +3,7 @@ import express from 'express'
 import cors from 'cors'
 import './db.js'
 import authRoutes from './routes/auth.js'
+import cookieParser from 'cookie-parser'
 
 const app = express()
 
