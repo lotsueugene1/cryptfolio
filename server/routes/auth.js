@@ -118,4 +118,16 @@ router.post('/login', async (request, response) => {
   }
 })
 
+router.get('/me', requireAuth, (request, response) => {
+  const user = findUserById(request.userId)
+
+  if (!user) {
+    return response.status(401).json({
+      message: 'User no longer exists',
+    })
+  }
+
+  return response.json({ user })
+})
+
 export default router
