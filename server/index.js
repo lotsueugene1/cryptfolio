@@ -2,6 +2,7 @@ import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import './db.js'
+import authRoutes from './routes/auth.js'
 
 const app = express()
 
@@ -20,6 +21,8 @@ app.use(express.json())
 app.get('/api/health', (request, response) => {
   response.json({ status: 'ok' })
 })
+
+app.use('/api/auth', authRoutes)
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`)
