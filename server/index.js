@@ -18,6 +18,7 @@ app.use(
 )
 
 app.use(express.json())
+app.use(cookieParser())
 
 app.get('/api/health', (request, response) => {
   response.json({ status: 'ok' })
