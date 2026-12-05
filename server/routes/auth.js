@@ -130,4 +130,16 @@ router.get('/me', requireAuth, (request, response) => {
   return response.json({ user })
 })
 
+//Logout
+router.post('/logout', (request, response) => {
+  response.clearCookie('access_token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+  })
+
+  return response.status(204).send()
+})
+
 export default router
