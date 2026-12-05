@@ -2,6 +2,7 @@ import { Router } from 'express'
 import bcrypt from 'bcrypt'
 import {createUser, findUserByEmail, findUserById,} from '../models/user.js'
 import { createAccessToken } from '../utils/jwt.js'
+import { requireAuth } from '../middleware/require-auth.js'
 
 const router = Router()
 
