@@ -13,6 +13,7 @@ function Header(props) {
           <Link to="/dashboard">{props.dashboardLabel}</Link>
           <Link to="/markets">{props.marketsLabel}</Link>
           <Link to="/portfolio">{props.portfolioLabel}</Link>
+          <Link to="/login">Sign in</Link>
         </nav>
       </div>
     </header>

@@ -5,6 +5,7 @@ import Markets from './pages/Markets.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import CoinDetails from './pages/CoinDetails.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Login from './components/Login.jsx'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/markets" element={<Markets />} />
         <Route path="/portfolio" element={<Portfolio />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/coins/:coinId" element={<CoinDetails />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
