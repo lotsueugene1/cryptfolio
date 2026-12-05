@@ -1,9 +1,11 @@
 import { Router } from 'express'
 import bcrypt from 'bcrypt'
-import {createUser, findUserByEmail} from '../models/user.js'
+import {createUser, findUserByEmail, findUserById,} from '../models/user.js'
+import { createAccessToken } from '../utils/jwt.js'
 
 const router = Router()
 
+//Register
 router.post('/register', async (request, response) => {
   const { name, email, password } = request.body
 
@@ -55,6 +57,62 @@ router.post('/register', async (request, response) => {
 
     return response.status(500).json({
       message: 'Unable to create account',
+    })
+  }
+})
+
+
+//Login
+router.post('/login', async (request, response) => {
+  const { email, password } = request.body
+
+  if (
+    typeof email !== 'string' ||
+    typeof password !== 'string'
+  ) {
+    return response.status(400).json({
+      message: 'Email and password are required',
+    })
+  }
+
+  try {
+    const user = findUserByEmail(email)
+
+    if (!user) {
+      return response.status(401).json({
+        message: 'Invalid email or password',
+      })
+    }
+
+    const passwordMatches = await bcrypt.compare(
+      password,
+      user.password_hash
+    )
+
+    if (!passwordMatches) {
+      return response.status(401).json({
+        message: 'Invalid email or password',
+      })
+    }
+
+    const token = createAccessToken(user.id)
+
+    response.cookie('access_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 15 * 60 * 1000,
+      path: '/',
+    })
+
+    return response.json({
+      user: findUserById(user.id),
+    })
+  } catch (error) {
+    console.error(error)
+
+    return response.status(500).json({
+      message: 'Unable to log in',
     })
   }
 })
