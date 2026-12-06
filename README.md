@@ -17,6 +17,7 @@ Password: demopass123
 - Add and remove portfolio holdings.
 - Track total invested, current value, and profit or loss.
 - Keep holdings separate for each user.
+- Expanded test coverage for authentication flows, protected routes, and validation edge cases.
 
 ## Screenshots
 
@@ -122,6 +123,7 @@ npm run build      # Create a production build
 npm run preview    # Preview the production build
 npm run lint       # Check the code with Oxlint
 npm test           # Run the test suite once
+npm run test:coverage # Run tests and generate a coverage report
 npm run test:watch # Run tests in watch mode
 ```
 
