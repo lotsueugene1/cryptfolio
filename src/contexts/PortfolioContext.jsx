@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { useAuth } from './AuthContext.jsx'
+import { deleteHolding, getHoldings, saveHolding } from '../services/holdings.js'
 
 const PortfolioContext = createContext(null)
 
@@ -7,35 +9,62 @@ export function usePortfolio() {
 }
 
 function PortfolioProvider(props) {
-  const [holdings, setHoldings] = useState(() => {
-    const savedHoldings = localStorage.getItem('cryptfolio-holdings')
-    return savedHoldings ? JSON.parse(savedHoldings) : []
-  })
+  const { user } = useAuth()
+  const [holdings, setHoldings] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    localStorage.setItem('cryptfolio-holdings', JSON.stringify(holdings))
-  }, [holdings])
+    let active = true
 
-  function addHolding(coin, quantity) {
-    const newHolding = {
-      coinId: coin.id,
-      name: coin.name,
-      symbol: coin.symbol,
-      quantity: Number(quantity),
-      purchasePrice: coin.price,
+    setHoldings([])
+    setError('')
+
+    if (!user) {
+      setLoading(false)
+      return () => {
+        active = false
+      }
     }
 
-    setHoldings((currentHoldings) => [...currentHoldings, newHolding])
+    setLoading(true)
+
+    getHoldings()
+      .then((savedHoldings) => {
+        if (active) {
+          setHoldings(savedHoldings)
+        }
+      })
+      .catch((requestError) => {
+        if (active) {
+          setError(requestError.message)
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false)
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [user])
+
+  async function addHolding(coin, quantity) {
+    const holding = await saveHolding(coin, quantity)
+    setHoldings((currentHoldings) => [holding, ...currentHoldings])
   }
 
-  function removeHolding(index) {
+  async function removeHolding(holdingId) {
+    await deleteHolding(holdingId)
     setHoldings((currentHoldings) =>
-      currentHoldings.filter((holding, holdingIndex) => holdingIndex !== index)
+      currentHoldings.filter((holding) => holding.id !== holdingId)
     )
   }
 
   return (
-    <PortfolioContext value={{ holdings, addHolding, removeHolding }}>
+    <PortfolioContext value={{ holdings, loading, error, addHolding, removeHolding }}>
       {props.children}
     </PortfolioContext>
   )
