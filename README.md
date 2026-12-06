@@ -2,6 +2,13 @@
 
 Cryptfolio is a full-stack cryptocurrency portfolio tracker built with React, Vite, Express, and SQLite. It uses CoinLore for live market data and keeps each user's holdings in a private account.
 
+## Demo login
+
+```text
+Email: demo@example.com
+Password: demopass123
+```
+
 ## Features
 
 - Create an account and sign in securely.
