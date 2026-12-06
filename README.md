@@ -31,7 +31,7 @@ Cryptfolio is a full-stack cryptocurrency portfolio tracker built with React, Vi
 - React 19 and React Router
 - Vite 8
 - Express 5
-- SQLite through libSQL
+- Turso and SQLite through libSQL
 - JSON Web Tokens in HTTP-only cookies
 - CoinLore API
 
