@@ -14,6 +14,7 @@ function Header(props) {
           <Link to="/markets">{props.marketsLabel}</Link>
           <Link to="/portfolio">{props.portfolioLabel}</Link>
           <Link to="/login">Sign in</Link>
+          <Link to="/signup">Create account</Link>
         </nav>
       </div>
     </header>

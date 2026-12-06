@@ -6,7 +6,7 @@ import {
 import { useAuth } from '../contexts/AuthContext.jsx'
 import './Login.css'
 
-function Register() {
+function Signup() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -105,4 +105,4 @@ function Register() {
   )
 }
 
-export default Register
+export default Signup

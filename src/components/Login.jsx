@@ -1,8 +1,5 @@
 import { useState } from 'react'
-import {
-  useLocation,
-  useNavigate,
-} from 'react-router-dom'
+import {useLocation, useNavigate, Link} from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import './Login.css'
 
@@ -70,6 +67,10 @@ function Login() {
             {submitting ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
+
+        <Link className="auth-link" to="/signup">
+            Create account
+        </Link>
       </section>
     </main>
   )
