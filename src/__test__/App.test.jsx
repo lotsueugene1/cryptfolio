@@ -1,8 +1,23 @@
-
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
+
+vi.mock('../contexts/AuthContext.jsx', () => {
+  const user = {
+    id: 1,
+    name: 'First User',
+    email: 'first@example.com',
+  };
+
+  return {
+    useAuth: () => ({
+      user,
+      loading: false,
+      logout: vi.fn(),
+    }),
+  };
+});
 
 // Mock pages to test routing independently
 vi.mock('../pages/Dashboard.jsx', () => ({
