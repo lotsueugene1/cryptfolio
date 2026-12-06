@@ -97,6 +97,16 @@ npm run dev
 
 Open `http://localhost:5173`, create an account, and start adding holdings.
 
+## Production configuration
+
+In Vercel, set `CLIENT_ORIGIN` to the exact deployed frontend URL without a trailing slash:
+
+```env
+CLIENT_ORIGIN=https://cryptfolio-nine.vercel.app
+```
+
+Redeploy the app after changing environment variables.
+
 ## Available commands
 
 ```sh
