@@ -10,12 +10,12 @@ const router = Router()
 
 router.use(requireAuth)
 
-router.get('/', (request, response) => {
-  const holdings = findHoldingsByUser(request.userId)
+router.get('/', async (request, response) => {
+  const holdings = await findHoldingsByUser(request.userId)
   return response.json({ holdings })
 })
 
-router.post('/', (request, response) => {
+router.post('/', async (request, response) => {
   const {
     coinId,
     name,
@@ -46,7 +46,7 @@ router.post('/', (request, response) => {
     })
   }
 
-  const holding = createHolding(request.userId, {
+  const holding = await createHolding(request.userId, {
     coinId: normalizedCoinId,
     name: normalizedName,
     symbol: normalizedSymbol,
@@ -57,7 +57,7 @@ router.post('/', (request, response) => {
   return response.status(201).json({ holding })
 })
 
-router.delete('/:holdingId', (request, response) => {
+router.delete('/:holdingId', async (request, response) => {
   const holdingId = Number(request.params.holdingId)
 
   if (!Number.isInteger(holdingId) || holdingId <= 0) {
@@ -66,7 +66,7 @@ router.delete('/:holdingId', (request, response) => {
     })
   }
 
-  const removed = removeHolding(request.userId, holdingId)
+  const removed = await removeHolding(request.userId, holdingId)
 
   if (!removed) {
     return response.status(404).json({
