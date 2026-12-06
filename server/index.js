@@ -1,10 +1,12 @@
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
-import './db.js'
+import { initializeDatabase } from './db.js'
 import authRoutes from './routes/auth.js'
 import cookieParser from 'cookie-parser'
 import holdingRoutes from './routes/holdings.js'
+
+await initializeDatabase()
 
 const app = express()
 
@@ -28,6 +30,10 @@ app.get('/api/health', (request, response) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/holdings', holdingRoutes)
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`)
-})
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`)
+  })
+}
+
+export default app
