@@ -1,7 +1,22 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import Header from '../Header.jsx'
+
+vi.mock('../../contexts/AuthContext.jsx', () => {
+  const user = {
+    id: 1,
+    name: 'First User',
+    email: 'first@example.com',
+  }
+
+  return {
+    useAuth: () => ({
+      user,
+      logout: vi.fn(),
+    }),
+  }
+})
 
 describe('Header', () => {
   it('shows the title and navigation links', () => {
@@ -37,5 +52,6 @@ describe('Header', () => {
       'href',
       '/portfolio',
     )
+    expect(within(navigation).getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
   })
 })
