@@ -4,6 +4,7 @@ import cors from 'cors'
 import './db.js'
 import authRoutes from './routes/auth.js'
 import cookieParser from 'cookie-parser'
+import holdingRoutes from './routes/holdings.js'
 
 const app = express()
 
@@ -25,6 +26,7 @@ app.get('/api/health', (request, response) => {
 })
 
 app.use('/api/auth', authRoutes)
+app.use('/api/holdings', holdingRoutes)
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`)
