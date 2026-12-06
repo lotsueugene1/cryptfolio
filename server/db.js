@@ -2,12 +2,12 @@ import 'dotenv/config'
 import { createClient } from '@libsql/client'
 import { fileURLToPath } from 'node:url'
 
-const localDatabasePath = fileURLToPath(
-  new URL('./cryptfolio.db', import.meta.url)
-)
+const databaseUrl =
+  process.env.TURSO_DATABASE_URL ||
+  `file:${fileURLToPath(new URL('./cryptfolio.db', import.meta.url))}`
 
 const db = createClient({
-  url: process.env.TURSO_DATABASE_URL || `file:${localDatabasePath}`,
+  url: databaseUrl,
   authToken: process.env.TURSO_AUTH_TOKEN,
 })
 
