@@ -67,3 +67,31 @@
     padding: 0.875rem 0;
   }
 }
+
+.header-auth-button {
+  padding: 1.875rem 0;
+  border: 0;
+  border-bottom: 0.125rem solid transparent;
+  background: transparent;
+  color: #526176;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.header-auth-button:hover,
+.header-auth-button:focus-visible {
+  border-bottom-color: #2563eb;
+  color: #2563eb;
+}
+
+.header-auth-button:focus-visible {
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 37.5rem) {
+  .header-auth-button {
+    padding: 0.875rem 0;
+  }
+}
