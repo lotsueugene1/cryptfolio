@@ -5,6 +5,9 @@ import { initializeDatabase } from './db.js'
 import authRoutes from './routes/auth.js'
 import cookieParser from 'cookie-parser'
 import holdingRoutes from './routes/holdings.js'
+import helmet from 'helmet'
+
+app.use(helmet())
 
 await initializeDatabase()
 
