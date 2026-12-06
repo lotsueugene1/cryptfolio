@@ -1,67 +1,83 @@
 import db from '../db.js'
 
-const selectByUser = db.prepare(`
-  SELECT
-    id,
-    coin_id AS coinId,
-    name,
-    symbol,
-    quantity,
-    purchase_price AS purchasePrice,
-    created_at AS createdAt
-  FROM holdings
-  WHERE user_id = ?
-  ORDER BY created_at DESC, id DESC
-`)
+export async function findHoldingsByUser(userId) {
+  const result = await db.execute({
+    sql: `
+      SELECT
+        id,
+        coin_id AS "coinId",
+        name,
+        symbol,
+        quantity,
+        purchase_price AS "purchasePrice",
+        created_at AS "createdAt"
+      FROM holdings
+      WHERE user_id = ?
+      ORDER BY created_at DESC, id DESC
+    `,
+    args: [userId],
+  })
 
-const selectById = db.prepare(`
-  SELECT
-    id,
-    coin_id AS coinId,
-    name,
-    symbol,
-    quantity,
-    purchase_price AS purchasePrice,
-    created_at AS createdAt
-  FROM holdings
-  WHERE id = ? AND user_id = ?
-`)
-
-const insertHolding = db.prepare(`
-  INSERT INTO holdings (
-    user_id,
-    coin_id,
-    name,
-    symbol,
-    quantity,
-    purchase_price
-  )
-  VALUES (?, ?, ?, ?, ?, ?)
-`)
-
-const deleteHolding = db.prepare(`
-  DELETE FROM holdings
-  WHERE id = ? AND user_id = ?
-`)
-
-export function findHoldingsByUser(userId) {
-  return selectByUser.all(userId)
+  return result.rows
 }
 
-export function createHolding(userId, holding) {
-  const result = insertHolding.run(
+async function findHoldingById(userId, holdingId) {
+  const result = await db.execute({
+    sql: `
+      SELECT
+        id,
+        coin_id AS "coinId",
+        name,
+        symbol,
+        quantity,
+        purchase_price AS "purchasePrice",
+        created_at AS "createdAt"
+      FROM holdings
+      WHERE id = ? AND user_id = ?
+    `,
+    args: [holdingId, userId],
+  })
+
+  return result.rows[0] ?? null
+}
+
+export async function createHolding(userId, holding) {
+  const result = await db.execute({
+    sql: `
+      INSERT INTO holdings (
+        user_id,
+        coin_id,
+        name,
+        symbol,
+        quantity,
+        purchase_price
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
+    `,
+    args: [
+      userId,
+      holding.coinId,
+      holding.name,
+      holding.symbol,
+      holding.quantity,
+      holding.purchasePrice,
+    ],
+  })
+
+  return findHoldingById(
     userId,
-    holding.coinId,
-    holding.name,
-    holding.symbol,
-    holding.quantity,
-    holding.purchasePrice
+    Number(result.lastInsertRowid)
   )
-
-  return selectById.get(result.lastInsertRowid, userId)
 }
 
-export function removeHolding(userId, holdingId) {
-  const result = deleteHolding.run(holdingId, userId)
-  return result.changes > 0
+export async function removeHolding(userId, holdingId) {
+  const result = await db.execute({
+    sql: `
+      DELETE FROM holdings
+      WHERE id = ? AND user_id = ?
+    `,
+    args: [holdingId, userId],
+  })
+
+  return result.rowsAffected > 0
 }
