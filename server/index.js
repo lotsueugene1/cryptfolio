@@ -7,11 +7,12 @@ import cookieParser from 'cookie-parser'
 import holdingRoutes from './routes/holdings.js'
 import helmet from 'helmet'
 
-app.use(helmet())
-
 await initializeDatabase()
 
 const app = express()
+
+
+app.use(helmet())
 
 const port = process.env.PORT || 3001
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173'
