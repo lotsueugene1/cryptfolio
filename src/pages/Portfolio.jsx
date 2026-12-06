@@ -25,8 +25,8 @@ function Portfolio() {
               </tr>
             </thead>
             <tbody>
-              {holdings.map((holding, index) => (
-                <tr key={`${holding.coinId}-${index}`}>
+              {holdings.map((holding) => (
+                <tr key={holding.id}>
                   <th scope="row">
                     <Link to={`/coins/${holding.coinId}`}>
                       {holding.name} ({holding.symbol})
@@ -38,7 +38,7 @@ function Portfolio() {
                   <td>
                     <button
                       type="button"
-                      onClick={() => removeHolding(index)}
+                      onClick={() => removeHolding(holding.id)}
                       aria-label={`Remove ${holding.name} from portfolio`}
                     >
                       Remove
