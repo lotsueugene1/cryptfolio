@@ -36,7 +36,7 @@ router.post('/register', async (request, response) => {
   }
 
   try {
-    const existingUser = findUserByEmail(normalizedEmail)
+    const existingUser = await findUserByEmail(normalizedEmail)
 
     if (existingUser) {
       return response.status(409).json({
@@ -46,7 +46,7 @@ router.post('/register', async (request, response) => {
 
     const passwordHash = await bcrypt.hash(password, 12)
 
-    const user = createUser({
+    const user = await createUser({
       name: normalizedName,
       email: normalizedEmail,
       passwordHash,
@@ -62,7 +62,6 @@ router.post('/register', async (request, response) => {
   }
 })
 
-
 //Login
 router.post('/login', async (request, response) => {
   const { email, password } = request.body
@@ -77,7 +76,7 @@ router.post('/login', async (request, response) => {
   }
 
   try {
-    const user = findUserByEmail(email)
+    const user = await findUserByEmail(email)
 
     if (!user) {
       return response.status(401).json({
@@ -107,7 +106,7 @@ router.post('/login', async (request, response) => {
     })
 
     return response.json({
-      user: findUserById(user.id),
+      user: await findUserById(user.id),
     })
   } catch (error) {
     console.error(error)
@@ -118,8 +117,8 @@ router.post('/login', async (request, response) => {
   }
 })
 
-router.get('/me', requireAuth, (request, response) => {
-  const user = findUserById(request.userId)
+router.get('/me', requireAuth, async (request, response) => {
+  const user = await findUserById(request.userId)
 
   if (!user) {
     return response.status(401).json({
