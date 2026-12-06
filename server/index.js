@@ -13,6 +13,22 @@ const app = express()
 const port = process.env.PORT || 3001
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173'
 
+const safeMethods = new Set(['GET', 'HEAD', 'OPTIONS'])
+
+app.use('/api', (request, response, next) => {
+  if (safeMethods.has(request.method)) {
+    return next()
+  }
+
+  if (request.get('origin') !== clientOrigin) {
+    return response.status(403).json({
+      message: 'Untrusted request origin',
+    })
+  }
+
+  next()
+})
+
 app.use(
   cors({
     origin: clientOrigin,
