@@ -1,36 +1,43 @@
 import db from '../db.js'
 
-const insertUser = db.prepare(`
-  INSERT INTO users (name, email, password_hash)
-  VALUES (?, ?, ?)
-`)
+export async function createUser({ name, email, passwordHash }) {
+  const result = await db.execute({
+    sql: `
+      INSERT INTO users (name, email, password_hash)
+      VALUES (?, ?, ?)
+    `,
+    args: [
+      name.trim(),
+      email.trim().toLowerCase(),
+      passwordHash,
+    ],
+  })
 
-const selectUserByEmail = db.prepare(`
-  SELECT *
-  FROM users
-  WHERE email = ?
-`)
-
-const selectUserById = db.prepare(`
-  SELECT id, name, email, created_at
-  FROM users
-  WHERE id = ?
-`)
-
-export function createUser({ name, email, passwordHash }) {
-  const result = insertUser.run(
-    name.trim(),
-    email.trim().toLowerCase(),
-    passwordHash
-  )
-
-  return findUserById(result.lastInsertRowid)
+  return findUserById(Number(result.lastInsertRowid))
 }
 
-export function findUserByEmail(email) {
-  return selectUserByEmail.get(email.trim().toLowerCase())
+export async function findUserByEmail(email) {
+  const result = await db.execute({
+    sql: `
+      SELECT *
+      FROM users
+      WHERE email = ?
+    `,
+    args: [email.trim().toLowerCase()],
+  })
+
+  return result.rows[0] ?? null
 }
 
-export function findUserById(id) {
-  return selectUserById.get(id)
+export async function findUserById(id) {
+  const result = await db.execute({
+    sql: `
+      SELECT id, name, email, created_at
+      FROM users
+      WHERE id = ?
+    `,
+    args: [id],
+  })
+
+  return result.rows[0] ?? null
 }
